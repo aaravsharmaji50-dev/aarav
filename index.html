@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Cutie 💝</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #ff4b6e, #ff8fb3, #ffd1dc);
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    h1, h2 {
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      background: white;
+      color: #ff2f5d;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 12px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+    .btn:hover { transform: scale(1.08); }
+
+    .card {
+      background: rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    }
+
+    .hidden { display: none; }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.8); opacity: 0; }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.35);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .flip-card {
+      background: transparent;
+      width: 100%;
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .flip-card-front {
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 20px rgba(255,255,255,0.25);
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flip-card-back {
+      background: rgba(0,0,0,0.25);
+      transform: rotateY(180deg);
+      font-size: 16px;
+    }
+
+    .sticker {
+      width: 90px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .popup-content {
+      background: rgba(255,255,255,0.2);
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(255,255,255,0.25);
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      margin-top: 15px;
+      text-align: center;
+      outline: none;
+    }
+
+    .timeline-step {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.16);
+      box-shadow: 0 0 15px rgba(255,255,255,0.18);
+    }
+
+    .big-love {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    .final-heart {
+      font-size: 45px;
+      margin-top: 20px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Song -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="midnightcall.mp3.mpeg" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="card">
+      <h1>💝 Welcome Cutie 💝</h1>
+      <img src="stickers_love.gif" class="sticker">
+      <p>Enter the secret password to unlock my heart 😭💗</p>
+      <input type="password" id="passwordInput" placeholder="Enter Password...">
+      <br>
+      <button class="btn" onclick="checkPassword()">Unlock 💌</button>
+      <p id="errorMsg" style="color: #ffe6ef; margin-top: 10px;"></p>
+    </div>
+
+    <!-- MAIN PAGE -->
+    <div id="mainPage" class="hidden">
+
+      <!-- LOVE LETTER -->
+      <div class="card">
+        <h1>Meri Pyari Cutieee 💝☺️💗</h1>
+        <img src="stickers_blush.gif" class="sticker">
+
+        <p>
+          I just want to say one thing from the deepest part of my heart…  
+          <b>I love you forever.</b>  
+          You are not just a person for me, you are my everything.
+        </p>
+
+        <p>
+          Tumhari smile meri duniya brighten kar deti hai, aur tumhari presence se sab kuch better lagta hai.
+          When I think about my future, I only see you in it.
+        </p>
+
+        <p>
+          Aur sach bolu… main kabhi bhi tumhe khona nahi chahta,
+          kyunki tumhe lose karna mera sabse bada fear hai.
+        </p>
+
+        <p>
+          Tum mere liye peace bhi ho aur meri strongest feeling bhi.
+          I don’t need perfect moments, bas tumhara saath chahiye.
+        </p>
+
+        <p>
+          I promise, no matter what happens, I’ll always choose you,
+          always care for you, and always stay loyal to you.
+        </p>
+
+        <p class="big-love">It’s a bare minimum. ❤️</p>
+
+        <button class="btn" onclick="openPopup('storyPopup')">Next ➜ Our Story 💌</button>
+      </div>
+
+      <!-- PHOTO GALLERY -->
+      <div class="card">
+        <h2>📸 Our Cute Photos 💞</h2>
+        <img src="stickers_hug.gif" class="sticker">
+        <div class="gallery">
+          <img src="photos1.jpg.jpeg">
+          <img src="photos2.jpg.jpeg">
+          <img src="photos3.jpg.jpeg">
+          <img src="photos4.jpg.jpeg">
+        </div>
+      </div>
+
+      <!-- CHAT SCREENSHOTS FLIP -->
+      <div class="card">
+        <h2>💬 Our Chat Memories 🥹</h2>
+        <img src="stickers_kiss.gif" class="sticker">
+
+        <p>Click any chat screenshot to flip & read my feelings 💗</p>
+
+        <div class="gallery">
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="chats1.jpg.jpeg">
+              </div>
+              <div class="flip-card-back">
+                <img src="stickers_blush.gif" class="sticker">
+                <p>Us din mujhe laga meri duniya mil gayi 🥹💗</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="chats2.jpg.jpeg">
+              </div>
+              <div class="flip-card-back">
+                <img src="stickers_love.gif" class="sticker">
+                <p>Har msg me mujhe tera pyaar feel hota hai 💞</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="chats3.jpg.jpeg">
+              </div>
+              <div class="flip-card-back">
+                <img src="stickers_hug.gif" class="sticker">
+                <p>Us moment mujhe laga mai sabse lucky hoon 🥺✨</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="chats4.jpg.jpeg">
+              </div>
+              <div class="flip-card-back">
+                <img src="stickers_kiss.gif" class="sticker">
+                <p>Tera naam aate hi dil smile kar deta hai 😭💗</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="chats5.jpg.jpeg">
+              </div>
+              <div class="flip-card-back">
+                <img src="stickers_cry.gif" class="sticker">
+                <p>Mai kabhi tujhe lose nahi karna chahta 🥺💘</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WHY I LOVE YOU -->
+      <div class="card">
+        <h2>💗 Ek baat jo sirf tumhare liye 💗</h2>
+        <img src="stickers_blush.gif" class="sticker">
+        <p>
+          “Yaar main tumse kisi wajah se pyaar nahi karta… bas karta hoon.  
+          Mujhe khud nahi pata kyu karta hoon, lekin karta hoon.  
+          Kyuki agar pyaar kisi reason ki wajah se hota, to reason khatam hote hi pyaar bhi khatam ho jata…  
+          Par mera pyaar reason pe depend nahi karta.”
+        </p>
+        <p><b>Meri pyaari cutie 💝💗✨</b></p>
+
+        <button class="btn" onclick="openPopup('valPopup')">Final Surprise 💝</button>
+      </div>
+
+      <!-- FINAL VALENTINE -->
+      <div class="card">
+        <h1>💘 Will You Be My Valentine? 💘</h1>
+        <img src="stickers_love.gif" class="sticker">
+        <p>
+          Even if we are in long distance…  
+          my heart stays with you every single day 💗🌍
+        </p>
+
+        <div class="final-heart">❤️</div>
+
+        <button class="btn" onclick="yesClicked()">YES 💝</button>
+        <button class="btn" onclick="noClicked()">NO 😭</button>
+
+        <p id="valMsg" style="margin-top: 15px; font-size: 18px;"></p>
+        <img id="valSticker" src="" class="sticker hidden">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POPUP STORY -->
+  <div id="storyPopup" class="popup hidden">
+    <div class="popup-content">
+      <h2>💌 Our Story Timeline 💌</h2>
+      <img src="stickers_hug.gif" class="sticker">
+      <p id="storyText"></p>
+      <button class="btn" onclick="nextStory()">Next ➜</button>
+      <button class="btn" onclick="closePopup('storyPopup')">Close ✖</button>
+    </div>
+  </div>
+
+  <!-- POPUP VALENTINE -->
+  <div id="valPopup" class="popup hidden">
+    <div class="popup-content">
+      <h2>💗 Ek Secret Message 💗</h2>
+      <img src="stickers_blush.gif" class="sticker">
+      <p>
+        Tum meri life ka sabse pyara part ho...  
+        Tumhare bina kuch bhi complete nahi lagta 😭💘  
+      </p>
+      <button class="btn" onclick="closePopup('valPopup')">Aww Ok Cutie 💝</button>
+    </div>
+  </div>
+
+  <script>
+    let password = "0109";
+
+    function checkPassword() {
+      let input = document.getElementById("passwordInput").value;
+      if (input === password) {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("mainPage").classList.remove("hidden");
+
+        let music = document.getElementById("bgMusic");
+        music.play().catch(()=>{});
+      } else {
+        document.getElementById("errorMsg").innerText = "Wrong password cutie 😭💔 try again!";
+      }
+    }
+
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+    }
+
+    function createHearts() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHearts, 300);
+
+    function openPopup(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closePopup(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    let storySteps = [
+      "💝 First Talk (25 August): Hum ek anjaan GC me mile the... na tum mujhe jaanti thi, na main tumhe 😅",
+      "💌 First Propose (28 August): Maine propose kiya... but I failed 😭",
+      "🥺 Second Propose (1 September): Maine personal DM me himmat ki... aur time manga... vo meri life ka sabse fearest moment tha 💔",
+      "😭💗 Us raat tumne YES bola... main itna khush tha ki explain nahi kar sakta!",
+      "📞 7 November: Tumhari first call... mere haath kaanp rahe the 😭 call sirf 34 sec ka tha but mere liye duniya thi 💗",
+      "📹 5 December: Tumhari first video call... thoda shy tha, but tumhe dekh ke sab pyara lag raha tha 💝",
+      "💘 Aur ab... chahe long distance ho... tum meri rooh me ho Cutie 💗🌍✨"
+    ];
+
+    let currentStory = 0;
+    document.getElementById("storyText").innerText = storySteps[currentStory];
+
+    function nextStory() {
+      currentStory++;
+      if (currentStory >= storySteps.length) currentStory = 0;
+      document.getElementById("storyText").innerText = storySteps[currentStory];
+    }
+
+    let noCount = 0;
+
+    function yesClicked() {
+      document.getElementById("valMsg").innerHTML =
+        "😭💝 YAYYYYYY!!! My Cutie said YES!! <br> I love you forever 💗✨<br> Tum meri duniya ho 🥺💘";
+      let sticker = document.getElementById("valSticker");
+      sticker.src = "stickers_hug.gif";
+      sticker.classList.remove("hidden");
+    }
+
+    function noClicked() {
+      noCount++;
+      let msg = "";
+      let sticker = document.getElementById("valSticker");
+
+      if (noCount === 1) {
+        msg = "🥺 Please yes krdo na cutie 💗";
+        sticker.src = "stickers_cry.gif";
+      } else if (noCount === 2) {
+        msg = "😭 Mera dil mat todo cutie 💔";
+        sticker.src = "stickers_cry.gif";
+      } else {
+        msg = "😭😭 Mar jaunga apke binaaaaa 💔💔 (ab YES krdo naaaaa)";
+        sticker.src = "stickers_cry.gif";
+      }
+
+      document.getElementById("valMsg").innerText = msg;
+      sticker.classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
